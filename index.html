@@ -1,0 +1,49 @@
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Main</title>
+  <script src="build/main.js"></script>
+  <script src="build/elm-audio.js"></script>
+  <script src="build/regl.js"></script>
+  <script src="build/elm-messenger.js"></script>
+  <link rel="stylesheet" href="build/style.css">
+</head>
+
+<body oncontextmenu="return false;">
+  <div id="myapp" tabindex="0">
+    <canvas id="elm-regl-canvas" width="1920" height="1080" style="width: 100vw; height: 100vh; display: block;"></canvas>
+  </div>
+  <script>
+    startmessenger("myapp");
+    
+          const gameDiv = document.getElementById("myapp");
+      gameDiv.focus();
+      
+      gameDiv.addEventListener('click', function() {
+        this.focus();
+      });
+      
+      document.addEventListener('keydown', function(e) {
+        console.log('Global keydown:', e.keyCode, e.key);
+        gameDiv.focus();
+      });
+      
+      document.addEventListener('keyup', function(e) {
+        console.log('Global keyup:', e.keyCode, e.key);
+      });
+      
+      document.addEventListener('mousedown', function(e) {
+        console.log('Global mousedown:', e.clientX, e.clientY, e.button);
+      });
+      
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          gameDiv.focus();
+          console.log('App focused on load');
+        }, 100);
+      });
+  </script>
+</body>
+
+</html>
